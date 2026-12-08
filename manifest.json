@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Scripts",
+  "version": "0.2.0",
+  "description": "Internal tool: sort the Instagram posts you are viewing by views or likes and pull transcripts.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "downloads"],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*",
+    "https://api.groq.com/*",
+    "https://api.openai.com/*"
+  ],
+  "action": { "default_title": "Reel Scripts: show or hide the panel" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
